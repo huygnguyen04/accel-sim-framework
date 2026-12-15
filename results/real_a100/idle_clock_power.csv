@@ -1,0 +1,17 @@
+kind,mode,unit,board_W,sm_MHz,warp_instr_per_s,E_op_pJ,pred_idle_W_per_SM,accelwattch_C_W_per_SM,delta_vs_sleep_1sm_W
+mode,fp32,,152.15,1410,,,,,
+mode,fp64,,194.20,1410,,,,,
+mode,idle,,63.09,210,,,,,
+mode,int,,210.70,1410,,,,,
+mode,sfu,,114.34,1410,,,,,
+mode,sleep_1sm,,91.90,1410,,,,,
+mode,sleep_1w,,92.15,1410,,,,,0.25
+mode,sleep_all,,93.05,1410,,,,,1.14
+mode,spin_1w,,98.03,1410,,,,,6.12
+mode,spin_all,,166.45,1410,,,,,74.55
+mode,tensor,,169.49,1410,,,,,
+unit,fp32,SP,152.15,1410,3.0146e+11,196.1,0.2852,0.4646,
+unit,fp64,DP,194.20,1410,1.5084e+11,670.6,0.3219,0.2251,
+unit,int,INT,210.70,1410,3.0059e+11,391.4,0.1874,0.1061,
+unit,sfu,SFU,114.34,1410,7.5575e+10,281.7,0.1042,0.1658,
+unit,tensor,TENSOR,169.49,1410,7.5125e+10,1017.5,0.4321,0.4287,

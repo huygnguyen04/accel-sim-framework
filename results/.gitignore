@@ -1,0 +1,2 @@
+# the repository ignores *.csv; keep the result tables
+!*.csv

@@ -1,0 +1,13 @@
+workload,save_pct_half,save_pct,save_pct_double
+attention,35.6,52.5,68.8
+bfs,23.3,37.8,54.9
+blackscholes,20.4,33.9,50.7
+dgemm,28.8,44.7,61.8
+hotspot,17.4,29.6,45.7
+jacobi,37.8,54.9,70.9
+mixfu,17.8,30.3,46.5
+nw,25.7,40.9,58.1
+sgemm,24.5,39.3,56.4
+softmax,35.4,52.3,68.7
+wmma_gemm,35.5,52.4,68.8
+lammps,32.3,48.8,65.6

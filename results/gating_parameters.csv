@@ -1,0 +1,7 @@
+unit,vortex_source,E_op_pJ,E_idle_pJ,E_wake_pJ,E_idle_over_E_op,E_wake_over_E_op,a100_issue_interval,idle_clock_frac,wakeup_energy,idle_clock_frac_raw_runs,wakeup_energy_raw_runs
+SP,FP32 FMA (FPU),7.264,3.746,15.705,0.5157,2.162,2,0.2578,1.081,0.2578,1.081
+DP,FP64 FMA,23.856,8.122,33.139,0.3404,1.3891,4,0.0851,0.3473,0.1289,0.5405
+INT,Integer ALU,1.117,0.19,0.96,0.1698,0.86,2,0.0849,0.43,0.0849,0.43
+SFU,FP32 div/sqrt,18.755,9.839,35.892,0.5246,1.9138,8,0.0656,0.2392,0.0656,0.2392
+TENSOR,Whole TCU execute core (VX_tcu_core),7.627,4.595,13.654,0.6025,1.7903,8,0.0753,0.2238,0.0645,0.2702
+TEX,Texture address + filter (VX_tex_addr -> VX_tex_sampler),24.506,13.596,53.639,0.5548,2.1888,4,0.1387,0.5472,0.1289,0.5405

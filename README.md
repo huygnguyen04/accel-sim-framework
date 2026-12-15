@@ -1,5 +1,7 @@
 # Accel-Sim 2.0 — Validated GPU Simulation with full Hopper support
 
+> **This fork adds unit-level clock gating.** The `unit-clock-gating` branch builds against [huygnguyen04/gpgpu-sim_distribution](https://github.com/huygnguyen04/gpgpu-sim_distribution/tree/unit-clock-gating), which holds the gating code. See [UNIT_GATING.md](https://github.com/huygnguyen04/gpgpu-sim_distribution/blob/unit-clock-gating/UNIT_GATING.md) for the options and how to use them. Everything else is upstream Accel-Sim at `7ba54de`.
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/accel-sim/accel-sim-framework) [![CI Runs](https://github.com/accel-sim/accel-sim-framework/actions/workflows/main.yml/badge.svg?branch=dev&event=push)](https://github.com/accel-sim/accel-sim-framework/actions/workflows/main.yml)
 
 Accel-Sim is an extensible, **validated** framework for cycle-level GPU simulation.

@@ -1,0 +1,43 @@
+# CPU job: simulate one traced workload in one configuration. Submit from this folder.
+#   condor_submit sim.sub NAME=tiny TAG=nogate INTERVAL=10 STAGING=/staging/groups/<your group>/powernap
+# make_dag.py writes these settings for all workloads and configurations.
+#   GATING=1               turn on AccelWattch's own lane and register-file gating
+#   EXTRA="-flag value"    any other simulator options, such as -gpgpu_unit_gating_*
+#   INTERVAL=10            cycles per power sample (default 100; use 10 for very short kernels)
+#   MEM=32GB               memory request (default 8GB)
+# Result: STAGING/results/<NAME>_<TAG>_csv.tar.gz and <NAME>_<TAG>_full.tar.gz
+if !defined INTERVAL
+  INTERVAL = 100
+endif
+if !defined EXTRA
+  EXTRA =
+endif
+if !defined MEM
+  MEM = 8GB
+endif
+if defined GATING
+  GATING_FLAGS = -gpgpu_clock_gated_lanes 1 -gpgpu_clock_gated_reg_file 1
+else
+  GATING_FLAGS =
+endif
+RUN = $(NAME)_$(TAG)
+
+container_image = file://$(STAGING)/containers/powernap.sif
+
+executable = sim.sh
+arguments = "$(NAME) $(TAG) $(INTERVAL) '$(GATING_FLAGS) $(EXTRA)'"
+transfer_input_files = file://$(STAGING)/traces/$(NAME)_traces.tar.gz, scripts
+transfer_output_files = $(RUN)_csv.tar.gz, $(RUN)_full.tar.gz
+transfer_output_remaps = "$(RUN)_csv.tar.gz = file://$(STAGING)/results/$(RUN)_csv.tar.gz; $(RUN)_full.tar.gz = file://$(STAGING)/results/$(RUN)_full.tar.gz"
+
+log    = logs/sim_$(RUN)_$(Cluster).log
+output = logs/sim_$(RUN)_$(Cluster).out
+error  = logs/sim_$(RUN)_$(Cluster).err
+
+requirements = (Target.HasCHTCStaging == true)
+
+request_cpus = 1
+request_memory = $(MEM)
+request_disk = 30GB
+
+queue

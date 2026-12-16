@@ -1,0 +1,14 @@
+# Interactive job that builds the container. Run it once.
+#   condor_submit -i build.sub
+log = logs/build_$(Cluster).log
+
+transfer_input_files = powernap.def
+
++IsBuildJob = True
+requirements = (Target.HasCHTCStaging == true)
+
+request_cpus = 8
+request_memory = 16GB
+request_disk = 40GB
+
+queue

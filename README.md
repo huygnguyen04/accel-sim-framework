@@ -4,7 +4,9 @@ This fork of [Accel-Sim](https://github.com/accel-sim/accel-sim-framework) estim
 
 Across 11 GPU workloads and one LAMMPS time step on an A100 model, gating idle units removes **30-55% of simulated power (mean 43%)** compared with a design that has no unit gating. It adds no cycles.
 
-This is a course project for CS/ECE 752 at UW-Madison. The original Accel-Sim README is in [README.accel-sim.md](README.accel-sim.md).
+**Team:** Sai Rajat Goparaju, Armaan Kanchan, Huy Gia Nguyen and Arthur Lin. This is our course project for CS/ECE 752 at UW-Madison.
+
+**[Presentation slides](https://docs.google.com/presentation/d/1dAo-Fcp7hxSQUHD81FYyZSCoH6t7AJWEWPx5fAx0tVI/view)** | [Results data](results/) | [Reproduce the simulations](powernap/) | [Original Accel-Sim README](README.accel-sim.md)
 
 ## How it works
 
@@ -18,6 +20,8 @@ A GPU core (SM) has separate units for FP32, FP64, integer, special functions, t
 The simulator changes are in a second fork, [huygnguyen04/gpgpu-sim_distribution](https://github.com/huygnguyen04/gpgpu-sim_distribution). The setup script here downloads it automatically. Its [UNIT_GATING.md](https://github.com/huygnguyen04/gpgpu-sim_distribution/blob/unit-clock-gating/UNIT_GATING.md) describes the model and every option.
 
 ## Results
+
+<img src="results/figures/savings.png" alt="Power saved by unit clock gating for each workload, for the ideal gate and two less ideal gates" width="520">
 
 Savings are relative to the ungated design. "Ideal gate" closes as soon as a unit is empty and wakes for free, which is how the Vortex gate behaves. The next two columns use a less ideal gate, with wake-up energy and a 1-cycle or 16-cycle wait before gating. "Lane gating" is the gating AccelWattch already had.
 
@@ -43,6 +47,10 @@ Read the watts as relative. The power model uses GV100 values that are not calib
 Part of it comes from units a workload never uses, and the rest from short gaps in units it does use.
 
 <img src="results/figures/breakdown.png" alt="Idle-clock power removed per workload, split into never-used units and idle gaps in used units" width="520">
+
+The next figure shows how often the ideal gate keeps each unit off. "n/u" marks a unit the workload never uses, which is off the whole time.
+
+<img src="results/figures/gated_heatmap.png" alt="Share of cycles each unit is clock-gated, per workload" width="520">
 
 ### Check against a real A100
 
@@ -96,6 +104,10 @@ The six values are the idle cost of the FP32, FP64, integer, special-function, t
 
 AccelWattch writes its power report to `accelwattch_power_report.log` in the folder you run from, so save or rename it between runs.
 
+## Reproduce our results
+
+[powernap/](powernap/) has the jobs behind the simulated results: the container, the 11 workloads, the tracing and simulation jobs, and the scripts that build the savings table and the figures. They run on an HTCondor cluster such as CHTC, or on one Linux machine. LAMMPS also needs an input file that we do not include.
+
 ## What the numbers do not show
 
 - **This is not an extra saving on an A100.** The result is for a design without unit gating, such as the original Vortex. Our board-power measurements suggest a real A100 already gates most of its idle units.
@@ -107,4 +119,6 @@ AccelWattch writes its power report to `accelwattch_power_report.log` in the fol
 ## Credits
 
 - Accel-Sim, GPGPU-Sim and AccelWattch are the work of their authors. If you use this fork, please cite them as described in [How to Cite](README.accel-sim.md#how-to-cite). The upstream license applies.
-- The clock gate in the Vortex RTL was built by our project teammates in [vortex_cs752](https://github.com/SaiRajat2303/vortex_cs752).
+- Sai Rajat Goparaju and Armaan Kanchan built the clock gate in the Vortex RTL, in [vortex_cs752](https://github.com/SaiRajat2303/vortex_cs752).
+- Huy Gia Nguyen built the gating model in this fork, measured the gate's energy and ran the simulations.
+- Arthur Lin set up LAMMPS and profiled it on a real GPU.

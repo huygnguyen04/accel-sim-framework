@@ -1,0 +1,20 @@
+# CPU job: cut the raw LAMMPS trace to one MD step and post-process it.
+#   condor_submit lammps/lmp_post.sub STAGING=/staging/groups/<your group>/powernap
+# Result: STAGING/traces/lammps_traces.tar.gz, which sim.sub runs as NAME=lammps
+container_image = file://$(STAGING)/containers/powernap.sif
+
+executable = lammps/lmp_post.sh
+transfer_input_files = file://$(STAGING)/traces/lammps_raw.tar, lammps/select_lmp_window.py
+transfer_output_files = lammps_traces.tar.gz
+transfer_output_remaps = "lammps_traces.tar.gz = file://$(STAGING)/traces/lammps_traces.tar.gz"
+
+log    = logs/lmp_post_$(Cluster).log
+output = logs/lmp_post_$(Cluster).out
+error  = logs/lmp_post_$(Cluster).err
+
+requirements = (Target.HasCHTCStaging == true)
+request_cpus = 8
+request_memory = 16GB
+request_disk = 120GB
+
+queue

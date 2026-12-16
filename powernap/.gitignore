@@ -1,0 +1,13 @@
+# job outputs
+logs/
+work/
+*.sif
+*.tar
+*.tar.gz
+*.dag
+*.dag.*
+run_all.sh
+__pycache__/
+# user-supplied LAMMPS files
+lammps/input/
+lammps/bin/

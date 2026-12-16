@@ -1,0 +1,35 @@
+# GPU job: trace part of a LAMMPS run. Submit from the powernap folder; see lammps/README.md.
+#   condor_submit lammps/lmp_trace.sub STAGING=/staging/groups/<your group>/powernap
+# Our lmp binary has sm_89 code only, so this needs an Ada GPU (L40, L40S).
+# Result: STAGING/traces/lammps_raw.tar
+if !defined STEPS
+  STEPS = 20
+endif
+if !defined RANGE
+  RANGE = 3480-3700
+endif
+container_image = file://$(STAGING)/containers/lammps.sif
+
+executable = lammps/lmp_trace.sh
+arguments = $(STEPS) $(RANGE)
+transfer_input_files = lammps/input/in.lmp, lammps/input/system.data, lammps/bin/tracer_tool.so, lammps/bin/nvdisasm, lammps/bin/cuobjdump, lammps/bin/xz, lammps/bin/sysshim.so
+transfer_output_files = lammps_raw.tar
+transfer_output_remaps = "lammps_raw.tar = file://$(STAGING)/traces/lammps_raw.tar"
+
+log    = logs/lmp_trace_$(Cluster).log
+output = logs/lmp_trace_$(Cluster).out
+error  = logs/lmp_trace_$(Cluster).err
+
+requirements = (Target.HasCHTCStaging == true)
+request_gpus = 1
+gpus_minimum_capability = 8.9
+gpus_maximum_capability = 8.9
++WantGPULab = true
++GPUJobLength = "short"
++is_resumable = true
+
+request_cpus = 4
+request_memory = 16GB
+request_disk = 80GB
+
+queue

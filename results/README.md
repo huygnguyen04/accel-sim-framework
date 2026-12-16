@@ -41,7 +41,7 @@ new_W = raw_W + k * ((new - raw idle_clock_frac) * (idle_on + waking)
                      + (new - raw wakeup_energy) * wakeups)
 ```
 
-The wake-up term applies only to `cgate` and `cgate16`. Summing the changes over the six units gives the final power.
+The wake-up term applies only to `cgate` and `cgate16`. Summing the changes over the six units gives the final power. [summarize.py](../powernap/summarize.py) does this conversion.
 
 ### Units
 
@@ -65,7 +65,7 @@ Integer and FP32 activity differ between the two sides in a consistent way. The 
 
 ## Figures
 
-These are in `figures/`.
+These are in `figures/`. [make_figures.py](../powernap/scripts/make_figures.py) draws them from the CSV files above.
 
 | File | Shows |
 |---|---|

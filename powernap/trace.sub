@@ -1,0 +1,31 @@
+# GPU job: trace one workload. Submit from this folder.
+#   condor_submit trace.sub NAME=tiny STAGING=/staging/groups/<your group>/powernap
+# Result: STAGING/traces/<NAME>_traces.tar.gz
+container_image = file://$(STAGING)/containers/powernap.sif
+
+executable = trace.sh
+arguments = $(NAME)
+transfer_input_files = workloads/$(NAME).cu
+transfer_output_files = $(NAME)_traces.tar.gz
+transfer_output_remaps = "$(NAME)_traces.tar.gz = file://$(STAGING)/traces/$(NAME)_traces.tar.gz"
+
+log    = logs/trace_$(NAME)_$(Cluster).log
+output = logs/trace_$(NAME)_$(Cluster).out
+error  = logs/trace_$(NAME)_$(Cluster).err
+
+requirements = (Target.HasCHTCStaging == true)
+
+# sm_80 code runs on compute capability 8.0-8.9 (A100, L40, L40S), not on 9.0 (H100, H200)
+request_gpus = 1
+gpus_minimum_capability = 8.0
+gpus_maximum_capability = 8.9
++WantGPULab = true
++GPUJobLength = "short"
+# tracing is short, so also allow backfill on research-group GPUs
++is_resumable = true
+
+request_cpus = 2
+request_memory = 8GB
+request_disk = 30GB
+
+queue
